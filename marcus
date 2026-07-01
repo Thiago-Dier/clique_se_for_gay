@@ -1,0 +1,136 @@
+<?php 
+
+class Livro {
+    private $titulo;
+    private $autor;
+    private $genero;
+    private $qtdLivros;
+    private $valorPago;
+
+    public function __toString()
+    {
+        $dados = "Título do Livro: " . $this->titulo . "\n";
+        $dados .= "Autor do Livro: " . $this->autor . "\n";
+        $dados .= "Gênero do Livro: " . $this->genero . "\n";
+        $dados .= "Quantidade de Páginas: " . $this->qtdLivros . "\n";
+        $dados .= "Valor do Livro: " . $this->valorPago . "\n\n";
+        return $dados;
+    }
+
+    public function getTitulo()
+    {
+        return $this->titulo;
+    }
+
+    public function setTitulo($titulo): self
+    {
+        $this->titulo = $titulo;
+
+        return $this;
+    }
+
+    public function getAutor()
+    {
+        return $this->autor;
+    }
+
+    public function setAutor($autor): self
+    {
+        $this->autor = $autor;
+
+        return $this;
+    }
+
+    public function getGenero()
+    {
+        return $this->genero;
+    }
+
+    public function setGenero($genero): self
+    {
+        $this->genero = $genero;
+
+        return $this;
+    }
+
+    public function getQtdLivros()
+    {
+        return $this->qtdLivros;
+    }
+
+    public function setQtdLivros($qtdLivros): self
+    {
+        $this->qtdLivros = $qtdLivros;
+
+        return $this;
+    }
+
+    public function getValorPago()
+    {
+        return $this->valorPago;
+    }
+
+    public function setValorPago($valorPago): self
+    {
+        $this->valorPago = $valorPago;
+
+        return $this;
+    }
+}
+
+$livros = array ();
+
+do {
+
+echo "\n\n-----Menu-----\n\n";
+echo "Opção 1 - Inserir Livro\n";
+echo "Opção 2 - Listar Livros\n";
+echo "Opção 3 - Busca por Indice\n";
+echo "Opção 4 - Valor Total\n";
+echo "Opção 0 - Sair\n\n";
+
+$escolha = readline ("O que deseja? (1, 2, 3, 4 ou 0)");
+switch ($escolha) {
+    case '1':
+        $livro = new Livro();
+        $livro->setTitulo(readline("\nInforme o título do livro: "));
+        $livro->setAutor(readline("Informe o autor desse livro: "));
+        $livro->setGenero(readline("Informe o gênero desse livro: "));
+        $livro->setQtdLivros(readline("Informe a quantidade de Páginas: "));
+        $livro->setValorPago(readline("Informe o valor desse livro: "));
+        array_push($livros, $livro);
+        break;
+
+    case '2':
+        foreach ($livros as $l){
+            echo $l;
+        }
+        break;
+
+    case '3':
+        $indice = readline("Informe o indice do livro: ");
+            if (isset($livros[$indice])){
+                echo "Livro Encontrado!\n";
+                echo $livros[$indice];
+            } else {
+                echo "Indice do livro não existente";
+            }
+        break;
+
+    case '4':
+        $valorGasto = 0;
+        foreach ($livros as $l){
+            $valorGasto += $l->getValorPago();
+        }
+        echo "Valor gasto no total: " . $valorGasto . "\n";
+        break;
+
+    case '0':
+        echo "Saindo";
+        break;
+    
+    default:
+        echo "Opção Inválida";
+        break;
+}
+} while ($escolha > 0);
